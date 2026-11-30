@@ -22,8 +22,8 @@
     },
     "model": {
       "type": "string",
-      "description": "The Phonic model, e.g. 'phonic-1'. Omit it for Phonic's current default. llmOptions.config.model wins when both are set.",
-      "examples": ["phonic-1", "phonic-0.5"]
+      "description": "The Phonic model, e.g. 'phonic-1.1'. Omit it for Phonic's current default. llmOptions.config.model wins when both are set.",
+      "examples": ["phonic-1.1"]
     },
     "auth": {
       "type": "object",
