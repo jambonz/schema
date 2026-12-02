@@ -172,7 +172,7 @@ OpenAI's GPT Live API (limited-access alpha) is a different wire protocol from t
 
 **Key differences from `openai_s2s`:**
 - `llmOptions` takes only `session_update` — there is **no** `response_create`. The model starts and drives the conversation itself.
-- Do NOT put `model` inside `session_update`; the model travels in the connection URL (set the verb's `model` property instead, default `gpt-live-1-boulder-alpha`).
+- Do NOT put `model` inside `session_update`; the model travels in the connection URL (set the verb's `model` property instead, default `gpt-live-1.1`).
 - Work the model wants done arrives as a **delegation**, selected by `session_update.delegation.type`:
   - `client` — the model asks your app for free-form text context. Answer with an `llm:update` carrying `delegation.context.append` (max 500 tokens, exactly one `input_text` part).
   - `responses` — the model runs a Responses API turn whose `response.*` events stream inline. Function calls are answered with `delegation.function_call_output.create`.
@@ -195,7 +195,7 @@ OpenAI's GPT Live API (limited-access alpha) is a different wire protocol from t
 [
   {
     "verb": "gptlive_s2s",
-    "model": "gpt-live-1-boulder-alpha",
+    "model": "gpt-live-1.1",
     "auth": { "apiKey": "sk-..." },
     "llmOptions": {
       "session_update": {

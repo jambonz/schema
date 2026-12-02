@@ -58,7 +58,7 @@ test('applies verb transforms (qwen_s2s -> llm with vendor)', () => {
 });
 
 test('applies verb transforms (gptlive_s2s -> llm with vendor)', () => {
-  const result = normalizeJambones(console, [{verb: 'gptlive_s2s', model: 'gpt-live-1-boulder-alpha'}]);
+  const result = normalizeJambones(console, [{verb: 'gptlive_s2s', model: 'gpt-live-1.1'}]);
   assert.strictEqual(Object.keys(result[0])[0], 'llm');
   assert.strictEqual(result[0].llm.vendor, 'gptlive');
 });
@@ -3193,7 +3193,7 @@ console.log('\ngptlive_s2s verb');
 
 test('gptlive_s2s validates with a client delegation', () => {
   validateVerb('gptlive_s2s', {
-    model: 'gpt-live-1-boulder-alpha',
+    model: 'gpt-live-1.1',
     auth: {apiKey: 'sk-...'},
     llmOptions: {
       session_update: {
@@ -3271,7 +3271,7 @@ test('gptlive_s2s requires llmOptions.session_update', () => {
 test('gptlive_s2s rejects a model inside session_update (it belongs in the URL)', () => {
   assertThrows(() => validateVerb('gptlive_s2s', {
     auth: {apiKey: 'sk-...'},
-    llmOptions: {session_update: {model: 'gpt-live-1-boulder-alpha'}}
+    llmOptions: {session_update: {model: 'gpt-live-1.1'}}
   }, console));
 });
 
