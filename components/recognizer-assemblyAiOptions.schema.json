@@ -92,7 +92,7 @@
     "agentContext": {
       "type": "string",
       "maxLength": 1750,
-      "description": "What the voice agent just said, to help the model transcribe the caller's reply."
+      "description": "Context sent once when the STT session opens (e.g. the prompt the caller is answering); it is not updated on later turns."
     }
   },
   "additionalProperties": false
