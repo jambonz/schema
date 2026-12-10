@@ -72,6 +72,27 @@
       "type": "string",
       "enum": ["near-field", "far-field"],
       "description": "Isolate the primary voice and suppress background noise before transcription. Use 'near-field' for phones and headsets, 'far-field' for distant microphones. Default: off."
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["max_accuracy", "balanced", "min_latency"],
+      "description": "Trade accuracy against latency. Universal-3 Pro and 3.7 models only; the vendor rejects it on universal-streaming models."
+    },
+    "interruptionDelay": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "Extra speech (milliseconds) required before a SpeechStarted is sent, so short noises do not barge in. 3.7 Realtime Agent model."
+    },
+    "domain": {
+      "type": "string",
+      "enum": ["medical-v1", "veterinary-v1"],
+      "description": "Specialised vocabulary for a domain."
+    },
+    "agentContext": {
+      "type": "string",
+      "maxLength": 1750,
+      "description": "What the voice agent just said, to help the model transcribe the caller's reply."
     }
   },
   "additionalProperties": false
