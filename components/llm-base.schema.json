@@ -63,7 +63,7 @@
           },
           "auth": {
             "type": "object",
-            "description": "Authentication for the MCP server.",
+            "description": "HTTP headers sent on every request to the MCP server: each key is a header name and each value that header's value, for example {\"Authorization\": \"Bearer <token>\"} or {\"x-api-key\": \"<key>\"}. Put the headers directly here, not in a nested \"headers\" object.",
             "additionalProperties": true
           },
           "roots": {

@@ -181,20 +181,22 @@ Instead of (or in addition to) defining tools inline via `llmOptions.tools` and 
 
 The [LiveScore MCP server](https://livescoremcp.com/) is a free, public MCP server that exposes tools for live football scores, fixtures, team stats, and player data. The agent discovers these tools automatically at startup — no need to define tool schemas in `llmOptions.tools`. A caller can simply ask "what football matches are on right now?" and the LLM will use the `get_live_scores` tool to fetch real-time data.
 
-If an MCP server requires authentication, pass credentials in the `auth` property:
+If an MCP server requires authentication, put the HTTP headers it expects in the `auth` property. Every key in `auth` is sent as a header, with its value, on every request to that server, so a bearer token looks like this:
 
 ```json
 {
   "mcpServers": [
     {
-      "url": "https://mcp.example.com/sse",
+      "url": "https://mcp.example.com/mcp",
       "auth": {
-        "apiKey": "your-api-key-here"
+        "Authorization": "Bearer your-token"
       }
     }
   ]
 }
 ```
+
+A server that takes its key in a header of its own gets that header instead, for example `"auth": { "x-api-key": "your-key" }`. Put the headers directly in `auth`, not in a nested `headers` object.
 
 **How tool dispatch works**: When the LLM requests a tool call, the agent checks MCP servers first. If the tool name matches one discovered from an MCP server, the call is dispatched there directly and the result is fed back to the LLM. If no MCP server provides the tool, it falls through to the `toolHook` webhook. You can use both MCP servers and `toolHook` together — MCP handles the tools it knows about, and `toolHook` handles the rest.
 
