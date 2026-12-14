@@ -1331,6 +1331,20 @@ test('accepts kokoro synthesizer with options', () => {
   }, console);
 });
 
+/* ---- synthesizer phonon ---- */
+console.log('\nsynthesizer phonon');
+
+test('accepts phonon synthesizer', () => {
+  validateVerb('say', {
+    text: 'hello',
+    synthesizer: {
+      vendor: 'phonon',
+      language: 'en-US',
+      voice: 'Harper'
+    }
+  }, console);
+});
+
 /* ---- synthesizer vakyam ---- */
 console.log('\nsynthesizer vakyam');
 
