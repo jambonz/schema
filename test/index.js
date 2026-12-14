@@ -3726,6 +3726,27 @@ test('rejects an unknown noiseIsolation shorthand', () => {
   assertThrows(() => validateVerb('agent', {llm: agentLlm, noiseIsolation: 'nosuchvendor'}, console));
 });
 
+/* ---- assemblyai STT 3.7 options ---- */
+const aaiGather = (o) => ({input: ['speech'], actionHook: '/x',
+  recognizer: {vendor: 'assemblyai', language: 'en-US', assemblyAiOptions: o}});
+
+test('accepts assemblyai mode, interruptionDelay, domain, agentContext', () => {
+  validateVerb('gather', aaiGather({mode: 'min_latency', interruptionDelay: 300,
+    domain: 'medical-v1', agentContext: 'How can I help?'}), console);
+});
+
+test('rejects assemblyai mode manual (no client endpointing)', () => {
+  assertThrows(() => validateVerb('gather', aaiGather({mode: 'manual'}), console));
+});
+
+test('rejects assemblyai interruptionDelay over 1000', () => {
+  assertThrows(() => validateVerb('gather', aaiGather({interruptionDelay: 1001}), console));
+});
+
+test('rejects assemblyai agentContext over 1750 chars', () => {
+  assertThrows(() => validateVerb('gather', aaiGather({agentContext: 'a'.repeat(1751)}), console));
+});
+
 /* ---- summary ---- */
 console.log(`\n${passed} passed, ${failed} failed\n`);
 if (failed > 0) process.exit(1);
