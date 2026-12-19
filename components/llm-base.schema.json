@@ -16,7 +16,7 @@
     "model": {
       "type": "string",
       "description": "The specific model to use from the vendor.",
-      "examples": ["gpt-4o", "claude-sonnet-4-20250514", "gemini-2.0-flash"]
+      "examples": ["gpt-realtime-2.1", "claude-sonnet-4-20250514", "gemini-2.0-flash"]
     },
     "auth": {
       "type": "object",

@@ -129,7 +129,7 @@ These are the raw JSON verb arrays that jambonz applications produce. They show 
   },
   {
     "verb": "openai_s2s",
-    "model": "gpt-4o",
+    "model": "gpt-realtime-2.1",
     "llmOptions": {
       "messages": [{ "role": "system", "content": "You are a helpful assistant." }]
     },

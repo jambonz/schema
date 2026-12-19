@@ -18,7 +18,7 @@ The `llmOptions` must contain a `Settings` object with this structure:
         "think": {
           "provider": {
             "type": "open_ai",
-            "model": "gpt-4o"
+            "model": "gpt-5.4-mini"
           },
           "prompt": "You are a helpful customer service agent."
         },
@@ -47,7 +47,7 @@ The `llmOptions` must contain a `Settings` object with this structure:
 
 | type | Example models |
 |------|---------------|
-| `open_ai` | `gpt-4o`, `gpt-4o-mini` |
+| `open_ai` | `gpt-5.4-mini`, `gpt-5.5` |
 | `anthropic` | `claude-sonnet-4-20250514` |
 | `groq` | `llama-3.3-70b-versatile` |
 
@@ -61,7 +61,7 @@ session
       Settings: {
         agent: {
           think: {
-            provider: { type: 'open_ai', model: 'gpt-4o' },
+            provider: { type: 'open_ai', model: 'gpt-5.4-mini' },
             prompt: 'You are a helpful assistant.',
           },
           speak: {
@@ -84,7 +84,7 @@ Deepgram Voice Agent supports function calling. Define functions in `Settings.ag
   "Settings": {
     "agent": {
       "think": {
-        "provider": { "type": "open_ai", "model": "gpt-4o" },
+        "provider": { "type": "open_ai", "model": "gpt-5.4-mini" },
         "prompt": "You help users check order status.",
         "functions": [
           {
