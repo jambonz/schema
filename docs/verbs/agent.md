@@ -423,7 +423,7 @@ For Anthropic models, use `"vendor": "anthropic"` and structure messages accordi
 - Fields are added to the vendor request: the request body for OpenAI-compatible vendors (openai, openrouter, groq, deepseek, xai, azure-openai, ...) and the generation config for `google` and `vertex-gemini`. `anthropic` and `bedrock` ignore it.
 - Add-only: a field jambonz already sets (`model`, `messages`, `tools`, max tokens, `temperature`, ...) is never overridden, so use the first-class option for those.
 - Not validated by jambonz. A misspelled field, or one the vendor rejects, surfaces as a vendor error on the first turn.
-- OpenAI gpt-5.5 and later reject `temperature` unless `"reasoning_effort": "none"` is set here. Reasoning adds a few hundred milliseconds per turn on `gpt-6-luna`.
+- OpenAI gpt-5.5 and later ignore `temperature` (it is dropped from the request) unless `"reasoning_effort": "none"` is set here. Reasoning adds a few hundred milliseconds per turn on `gpt-6-luna`.
 
 ### Fallback LLMs (`fallback`)
 
