@@ -138,7 +138,7 @@
         },
         "model": {
           "type": "string",
-          "description": "Vendor-specific model id (e.g. 'gpt-4o', 'claude-sonnet-4-5-20250929'). Optional: falls back to the application's default LLM model."
+          "description": "Vendor-specific model id (e.g. 'gpt-6-luna', 'claude-sonnet-4-5-20250929'). Optional: falls back to the application's default LLM model."
         },
         "label": {
           "type": ["string", "null"],
@@ -182,7 +182,7 @@
             },
             "vendorParams": {
               "type": "object",
-              "description": "Vendor-specific request parameters, passed through as-is. Fields are added to the vendor request (the request body for OpenAI-compatible vendors such as openai and openrouter, the generation config for google and vertex-gemini) but never override a field jambonz sets itself (model, messages, tools, max tokens, temperature, ...). Not validated by jambonz; ignored by anthropic and bedrock. Example for openrouter: {\"provider\": {\"sort\": \"latency\"}, \"models\": [\"openai/gpt-4.1-mini\"]}.",
+              "description": "Vendor-specific request parameters, passed through as-is. Fields are added to the vendor request (the request body for OpenAI-compatible vendors such as openai and openrouter, the generation config for google and vertex-gemini) but never override a field jambonz sets itself (model, messages, tools, max tokens, temperature, ...). Not validated by jambonz; ignored by anthropic and bedrock. Example for openrouter: {\"provider\": {\"sort\": \"latency\"}, \"models\": [\"openai/gpt-6-luna\"]}.",
               "additionalProperties": true
             },
             "tools": {
@@ -577,7 +577,7 @@
       },
       "llm": {
         "vendor": "openai",
-        "model": "gpt-4o",
+        "model": "gpt-6-luna",
         "llmOptions": {
           "messages": [
             {

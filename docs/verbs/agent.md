@@ -167,7 +167,7 @@ Instead of (or in addition to) defining tools inline via `llmOptions.tools` and 
   ],
   "llm": {
     "vendor": "openai",
-    "model": "gpt-4.1",
+    "model": "gpt-6-luna",
     "llmOptions": {
       "messages": [
         { "role": "system", "content": "You are a sports assistant. Use available tools to look up live scores and fixtures when asked." }
@@ -209,7 +209,7 @@ session
     tts: { vendor: 'cartesia', voice: 'sonic-english' },
     llm: {
       vendor: 'openai',
-      model: 'gpt-4.1',
+      model: 'gpt-6-luna',
       llmOptions: {
         messages: [
           { role: 'system', content: 'You are a sports assistant. Use available tools to answer questions about football scores, fixtures, and teams.' },
@@ -372,7 +372,7 @@ The `llm` property is the only required field. It configures the text-to-text LL
 {
   "llm": {
     "vendor": "openai",
-    "model": "gpt-4.1",
+    "model": "gpt-6-luna",
     "llmOptions": {
       "messages": [
         { "role": "system", "content": "You are a helpful voice assistant." }
@@ -413,7 +413,7 @@ For Anthropic models, use `"vendor": "anthropic"` and structure messages accordi
       "systemPrompt": "You are a helpful voice assistant.",
       "vendorParams": {
         "provider": { "sort": "latency", "data_collection": "deny" },
-        "models": ["openai/gpt-4.1-mini", "google/gemini-3.5-flash"]
+        "models": ["openai/gpt-6-luna", "google/gemini-3.5-flash"]
       }
     }
   }
@@ -432,7 +432,7 @@ For Anthropic models, use `"vendor": "anthropic"` and structure messages accordi
 {
   "llm": {
     "vendor": "openai",
-    "model": "gpt-4o",
+    "model": "gpt-6-luna",
     "llmOptions": { "systemPrompt": "You are a helpful voice assistant." },
     "fallback": [
       { "vendor": "anthropic", "model": "claude-sonnet-4-5", "label": "backup" },
@@ -456,7 +456,7 @@ For Anthropic models, use `"vendor": "anthropic"` and structure messages accordi
 ```json
 "llm_fallback": [
   {
-    "from": { "vendor": "openai", "model": "gpt-4o" },
+    "from": { "vendor": "openai", "model": "gpt-6-luna" },
     "to": { "vendor": "anthropic", "model": "claude-sonnet-4-5", "label": "backup" },
     "reason": "401 Incorrect API key provided"
   }
@@ -542,7 +542,7 @@ const envVars = {
   OPENAI_MODEL: {
     type: 'string' as const,
     description: 'OpenAI model to use',
-    default: 'gpt-4.1-mini',
+    default: 'gpt-6-luna',
   },
   SYSTEM_PROMPT: {
     type: 'string' as const,
@@ -553,7 +553,7 @@ const envVars = {
 };
 
 function handleSession(session: Session) {
-  const model = session.data.env_vars?.OPENAI_MODEL || 'gpt-4.1-mini';
+  const model = session.data.env_vars?.OPENAI_MODEL || 'gpt-6-luna';
   const systemPrompt = session.data.env_vars?.SYSTEM_PROMPT || envVars.SYSTEM_PROMPT.default;
 
   session.on('/agent-event', (evt: Record<string, unknown>) => {
@@ -614,7 +614,7 @@ const envVars = {
   OPENAI_MODEL: {
     type: 'string',
     description: 'OpenAI model to use',
-    default: 'gpt-4.1-mini',
+    default: 'gpt-6-luna',
   },
   SYSTEM_PROMPT: {
     type: 'string',
@@ -625,7 +625,7 @@ const envVars = {
 };
 
 function handleSession(session) {
-  const model = session.data.env_vars?.OPENAI_MODEL || 'gpt-4.1-mini';
+  const model = session.data.env_vars?.OPENAI_MODEL || 'gpt-6-luna';
   const systemPrompt = session.data.env_vars?.SYSTEM_PROMPT || envVars.SYSTEM_PROMPT.default;
 
   session.on('/agent-event', (evt) => {
