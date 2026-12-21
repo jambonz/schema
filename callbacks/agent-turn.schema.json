@@ -67,6 +67,10 @@
           },
           "additionalProperties": false
         },
+        "turn_detection_hold": {
+          "type": "boolean",
+          "description": "True when jambonz turn detection held this turn open longer because the agent's previous message asked for data entry (turnDetection.dataEntryHold). Absent otherwise."
+        },
         "user_emotion": {
           "type": "object",
           "description": "The caller's tone from the STT vendor, with the agent verb's emotion option.",

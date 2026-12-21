@@ -3533,6 +3533,19 @@ const harnessVerb = (llmExtra = {}, extra = {}) => ({
   ...extra,
 });
 
+const holdVerb = (turnDetection) => ({llm: {vendor: 'openai', model: 'gpt-4o'}, turnDetection});
+
+test('accepts turnDetection.dataEntryHold as a boolean', () => {
+  for (const dataEntryHold of [true, false]) {
+    validateVerb('agent', holdVerb({mode: 'jambonz', dataEntryHold}), console);
+  }
+});
+
+test('rejects a non-boolean turnDetection.dataEntryHold', () => {
+  validateVerb('agent', holdVerb({mode: 'jambonz'}), console);
+  assertThrows(() => validateVerb('agent', holdVerb({mode: 'jambonz', dataEntryHold: 'yes'}), console), /turnDetection/);
+});
+
 test('accepts the harness verb Studio sends (label null)', () => {
   validateVerb('agent', harnessVerb(), console);
 });
