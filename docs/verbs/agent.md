@@ -49,6 +49,19 @@ Lower threshold = faster turn transitions (more aggressive). Default is 0.5.
 
 For `jambonz`, `threshold` is where the threshold starts when the caller goes quiet; it falls to 0 over 1.6 seconds of silence, so every turn ends by then. Default is 0.9.
 
+**Data-entry hold.** With `"jambonz"`, the agent waits longer when it has just asked for something callers read out in parts: a phone, account or card number, an address, an email, a spelling or a date of birth. Callers pause between digit groups, and without the hold those pauses can end the turn early. The media server decides from the agent's last message. On those turns the threshold stays at its starting value until the turn ends at 1.6 seconds of silence, so the agent replies about a second later than usual. Other turns are unaffected.
+
+It is on by default and is English only for now; calls in other languages behave as if it were off. A turn that was held carries `turn_detection_hold: true` in its `turn_end` event. To turn it off:
+
+```json
+{
+  "turnDetection": {
+    "mode": "jambonz",
+    "dataEntryHold": false
+  }
+}
+```
+
 `bargeIn.strategy: "interruptPrediction"` is not available with `"jambonz"` turn detection; the agent uses the `vad` barge-in strategy instead.
 
 ## Early generation (speculative preflight)

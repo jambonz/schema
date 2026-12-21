@@ -68,6 +68,11 @@
             "model": {
               "type": "string",
               "description": "Optional Krisp model name override (krisp only)."
+            },
+            "dataEntryHold": {
+              "type": "boolean",
+              "default": true,
+              "description": "jambonz only. When the agent has just asked for something callers read out in parts (a phone, account or card number, an address, an email, a spelling, a date of birth), wait longer before ending the caller's turn, so pauses between digit groups don't cut them off. The media server decides from the agent's last message; on those turns the threshold stays at its starting value until the turn ends at 1.6 s of silence, which adds about a second before the agent replies. English only for now: other languages behave as if this were false. Also applies to the 'jambonz' shorthand. Set false to turn it off."
             }
           },
           "required": ["mode"],
