@@ -110,7 +110,7 @@
       "properties": {
         "type": {
           "const": "user_transcript_interim",
-          "description": "Sent while the caller is speaking, each time the recognized words change. Needs a speech vendor that sends interim results. Words may still change; user_transcript carries the final text. Speech that does not become a turn (for example a backchannel over the assistant's reply) is not followed by a user_transcript."
+          "description": "Only with `liveTranscript: true` on the agent verb. Sent while the caller is speaking, each time the recognized words change. Needs a speech vendor that sends interim results. Words may still change; user_transcript carries the final text. Speech that does not become a turn (for example a backchannel over the assistant's reply) is not followed by a user_transcript."
         },
         "transcript": {
           "type": "string",
@@ -188,7 +188,7 @@
       "properties": {
         "type": {
           "const": "agent_speech_progress",
-          "description": "Sent while the assistant is speaking, each time the caller has heard more words of the reply."
+          "description": "Only with `liveTranscript: true` on the agent verb. Sent while the assistant is speaking, each time the caller has heard more words of the reply."
         },
         "spoken_text": {
           "type": "string",

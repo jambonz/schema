@@ -135,10 +135,10 @@ The `eventHook` receives real-time events during the conversation. In WebSocket 
 
 | Event type | Description | Key fields |
 |---|---|---|
-| `user_transcript_interim` | Caller is speaking; the words so far, which may still change (needs a speech vendor that has interim results; the agent asks for them unless `stt.interim` is `false`) | `transcript` |
+| `user_transcript_interim` | Only with `liveTranscript: true`. Caller is speaking; the words so far, which may still change (needs a speech vendor that has interim results) | `transcript` |
 | `user_transcript` | User speech recognized | `transcript` |
 | `llm_response` | Assistant reply text | `response` |
-| `agent_speech_progress` | Assistant is speaking; the words the caller has heard so far | `spoken_text`, `spoken_estimated` (`true` when the TTS vendor reports no word timing and the position is estimated) |
+| `agent_speech_progress` | Only with `liveTranscript: true`. Assistant is speaking; the words the caller has heard so far | `spoken_text`, `spoken_estimated` (`true` when the TTS vendor reports no word timing and the position is estimated) |
 | `user_interruption` | User barged in | `cause` (`vad`, `transcript`, `interrupt_prediction`), `probability`, `spoken_text`, `spoken_estimated` |
 | `overlapping_speech` | Caller spoke over the reply without interrupting it | `outcome` (`ignored`, `held`, `answered`), `transcript`, `word_count` |
 | `interrupt_prediction_ignored` | Interrupt prediction before the assistant spoke | `probability`, `state` |
