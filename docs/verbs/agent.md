@@ -62,7 +62,7 @@ It is on by default and is English only for now; calls in other languages behave
 }
 ```
 
-`bargeIn.strategy: "interruptPrediction"` is not available with `"jambonz"` turn detection; the agent uses the `vad` barge-in strategy instead.
+`bargeIn.strategy: "interruptPrediction"` works with both `"jambonz"` and `"krisp"` turn detection. When `bargeIn.vendor` is not set it follows the turn detection vendor, and is `"jambonz"` when turn detection is `"stt"` or unset. If the two name different vendors, the agent uses the `vad` barge-in strategy instead.
 
 ## Early generation (speculative preflight)
 

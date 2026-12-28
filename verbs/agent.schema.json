@@ -99,7 +99,7 @@
         },
         "vendor": {
           "type": "string",
-          "description": "Detection vendor for strategy 'interruptPrediction': 'krisp' (default) or 'jambonz'. It must match turnDetection when that is 'krisp' or 'jambonz' (they share one session). Not used with strategy 'vad'."
+          "description": "Detection vendor for strategy 'interruptPrediction': 'jambonz' or 'krisp'. Default: the turnDetection vendor when that is 'jambonz' or 'krisp', otherwise 'jambonz'. It must match turnDetection when that is 'krisp' or 'jambonz' (they share one session). Not used with strategy 'vad'."
         },
         "threshold": {
           "type": "number",
