@@ -109,6 +109,20 @@
     {
       "properties": {
         "type": {
+          "const": "user_transcript_interim",
+          "description": "Sent while the caller is speaking, each time the recognized words change. Needs a speech vendor that sends interim results. Words may still change; user_transcript carries the final text. Speech that does not become a turn (for example a backchannel over the assistant's reply) is not followed by a user_transcript."
+        },
+        "transcript": {
+          "type": "string",
+          "description": "Everything recognized so far in the caller's current utterance. Replaces the text of the previous user_transcript_interim."
+        }
+      },
+      "required": ["type", "transcript"],
+      "additionalProperties": false
+    },
+    {
+      "properties": {
+        "type": {
           "const": "user_transcript",
           "description": "Sent when the user's final transcript is available and the system is proceeding to prompt the LLM. This indicates the end of the user's speech input for the current turn."
         },
@@ -168,6 +182,24 @@
         }
       },
       "required": ["type", "response"],
+      "additionalProperties": false
+    },
+    {
+      "properties": {
+        "type": {
+          "const": "agent_speech_progress",
+          "description": "Sent while the assistant is speaking, each time the caller has heard more words of the reply. Not sent for toolFiller phrases."
+        },
+        "spoken_text": {
+          "type": "string",
+          "description": "Everything spoken so far in this stretch of speech. Replaces the text of the previous agent_speech_progress; starts again when the assistant speaks again, for example after a tool call."
+        },
+        "spoken_estimated": {
+          "type": "boolean",
+          "description": "False when the position comes from the TTS vendor's word timing. True when it is estimated from playout time because the vendor reports none."
+        }
+      },
+      "required": ["type", "spoken_text", "spoken_estimated"],
       "additionalProperties": false
     },
     {
