@@ -188,7 +188,7 @@
       "properties": {
         "type": {
           "const": "agent_speech_progress",
-          "description": "Sent while the assistant is speaking, each time the caller has heard more words of the reply. Not sent for toolFiller phrases."
+          "description": "Sent while the assistant is speaking, each time the caller has heard more words of the reply."
         },
         "spoken_text": {
           "type": "string",
