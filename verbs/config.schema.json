@@ -169,7 +169,8 @@
           "type": "boolean"
         },
         "vendor": {
-          "type": "string"
+          "type": "string",
+          "description": "Noise isolation vendor: 'jambonz' (the in-house model), 'krisp', 'rnnoise', 'kugelaudio' or 'aicoustics'. Default: 'jambonz'."
         },
         "level": {
           "type": "number"
@@ -205,10 +206,12 @@
           "type": "boolean"
         },
         "vendor": {
-          "type": "string"
+          "type": "string",
+          "description": "Turn-taking vendor: 'jambonz' (the in-house model) or 'krisp'. Default: 'jambonz'."
         },
         "threshold": {
-          "type": "number"
+          "type": "number",
+          "description": "End-of-turn confidence threshold (0.0–1.0). Default: 0.9 for jambonz, where it is the starting value of a threshold that falls to 0 over 1.6 seconds of silence; 0.5 for krisp."
         },
         "model": {
           "type": "string"
