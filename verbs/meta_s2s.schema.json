@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jambonz.org/schema/verbs/meta_s2s",
+  "minVersion": "11.1.29",
+  "title": "Meta S2S",
+  "description": "Shortcut for 'llm' with vendor automatically set to 'meta'. Connects the caller to Meta's Muse Realtime Voice, a speech-to-speech model, for real-time voice conversation. llmOptions.session_update is Meta's session object (instructions, audio.output.voice, audio.input.turn_detection, delegation, ...), sent once when the session opens: Meta does not let it change mid-call. jambonz sets the audio formats. Function tools go in session_update.delegation.responses.tools with delegation.type 'RESPONSES'. Set llmOptions.response_create to make the agent speak first. With no 'auth', jambonz uses the account's Meta (meta_s2s) speech-to-speech credential chosen by 'label'.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../components/llm-base"
+    },
+    {
+      "$comment": "handoff, hangup and mcpServers are function tools, which a client delegation does not have; feature-server refuses the combination.",
+      "if": {
+        "anyOf": [
+          {
+            "required": [
+              "handoff"
+            ]
+          },
+          {
+            "required": [
+              "hangup"
+            ]
+          },
+          {
+            "required": [
+              "mcpServers"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "llmOptions": {
+            "properties": {
+              "session_update": {
+                "properties": {
+                  "delegation": {
+                    "properties": {
+                      "type": {
+                        "const": "RESPONSES"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "verb": {
+      "const": "meta_s2s",
+      "description": "The verb name."
+    },
+    "vendor": {
+      "type": "string",
+      "const": "meta",
+      "description": "The LLM vendor (always 'meta' for this shortcut)."
+    },
+    "model": {
+      "type": "string",
+      "description": "The Meta voice model. Defaults to muse-realtime-voice-1.0.",
+      "examples": [
+        "muse-realtime-voice-1.0"
+      ]
+    },
+    "auth": {
+      "type": "object",
+      "description": "Optional. A Meta Model API key. When omitted, jambonz uses the account's meta_s2s credential chosen by 'label'.",
+      "properties": {
+        "apiKey": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Meta Model API key."
+        }
+      },
+      "additionalProperties": true
+    },
+    "connectOptions": {
+      "type": "object",
+      "description": "Connection options, for an endpoint other than Meta's cloud.",
+      "properties": {
+        "host": {
+          "type": "string",
+          "description": "The host. Defaults to api.meta.ai."
+        },
+        "path": {
+          "type": "string",
+          "description": "The websocket path. Defaults to v1/voice/realtime."
+        }
+      },
+      "additionalProperties": false
+    },
+    "llmOptions": {
+      "type": "object",
+      "description": "session_update configures the session; response_create makes the agent speak first.",
+      "properties": {
+        "session_update": {
+          "type": "object",
+          "description": "Meta's session object. jambonz sets audio.input.format and audio.output.format itself and adds the MCP, handoff and hangup tools when they are configured.",
+          "properties": {
+            "instructions": {
+              "type": "string",
+              "description": "The system prompt."
+            },
+            "audio": {
+              "type": "object",
+              "description": "audio.output.voice picks the voice; audio.input.turn_detection tunes when a turn ends.",
+              "additionalProperties": true
+            },
+            "delegation": {
+              "type": "object",
+              "description": "How the voice model hands off work it cannot do itself, such as calling tools.",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "RESPONSES",
+                    "CLIENT"
+                  ],
+                  "description": "'RESPONSES' runs a Meta text model that can call your function tools; 'CLIENT' only tells the application (conversation.delegation.created), which answers through llm:update."
+                },
+                "responses": {
+                  "type": "object",
+                  "properties": {
+                    "model": {
+                      "type": "string",
+                      "description": "The text model that runs the tools. Omit it for Meta's default."
+                    },
+                    "tools": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "Function tools: {type:'function', name, description, parameters}. Their calls go to the toolHook."
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        },
+        "response_create": {
+          "type": "object",
+          "description": "When present, the agent speaks first. Without it the agent waits for the caller.",
+          "properties": {
+            "instructions": {
+              "type": "string",
+              "description": "What to say in the opening line, e.g. 'Greet the caller and ask how you can help.'"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "examples": [
+    {
+      "verb": "meta_s2s",
+      "llmOptions": {
+        "session_update": {
+          "instructions": "You answer the phone for Juniper Cafe. Be brief.",
+          "delegation": {
+            "type": "RESPONSES",
+            "responses": {
+              "tools": [
+                {
+                  "type": "function",
+                  "name": "get_weather",
+                  "description": "Get the current weather for a city",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "city": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "response_create": {
+          "instructions": "Greet the caller and ask how you can help."
+        }
+      },
+      "toolHook": "/tool",
+      "eventHook": "/event",
+      "actionHook": "/done"
+    }
+  ]
+}
