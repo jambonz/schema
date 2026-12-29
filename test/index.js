@@ -3711,6 +3711,52 @@ test('an app using phonic_s2s validates (exactly one oneOf match)', () => {
   assert.strictEqual(result.valid, true, JSON.stringify(result.errors));
 });
 
+/* ---- meta_s2s (Meta Muse Realtime Voice) ---- */
+console.log('\nmeta_s2s verb');
+
+const META_S2S_OK = {
+  label: 'meta',
+  model: 'muse-realtime-voice-1.0',
+  llmOptions: {
+    session_update: {
+      instructions: 'You answer the phone for Juniper Cafe.',
+      audio: {input: {turn_detection: {create_response: true}}, output: {voice: 'rain'}},
+      delegation: {type: 'RESPONSES', responses: {tools: [{type: 'function', name: 'get_hours', parameters: {}}]}}
+    },
+    response_create: {instructions: 'Greet the caller.'}
+  }
+};
+const META_HANGUP = {hangup: {reason: 'done'}};
+
+test('meta_s2s normalizes to llm with vendor meta', () => {
+  const result = normalizeJambones(console, [{verb: 'meta_s2s', ...META_S2S_OK}]);
+  assert.strictEqual(Object.keys(result[0])[0], 'llm');
+  assert.strictEqual(result[0].llm.vendor, 'meta');
+});
+
+test('meta_s2s accepts a session, a label or a key, hangup without a delegation, and no llmOptions', () => {
+  validateVerb('meta_s2s', META_S2S_OK, console);
+  validateVerb('meta_s2s', {...META_S2S_OK, ...META_HANGUP, label: undefined, auth: {apiKey: 'k'}}, console);
+  validateVerb('meta_s2s', META_HANGUP, console);
+  validateVerb('meta_s2s', {llmOptions: {session_update: {delegation: {type: 'CLIENT'}}}}, console);
+  validateVerb('meta_s2s', {}, console);
+});
+
+test('meta_s2s rejects malformed options and tools on a client delegation', () => {
+  const client = {llmOptions: {session_update: {delegation: {type: 'CLIENT'}}}};
+  assertThrows(() => validateVerb('meta_s2s', {...client, ...META_HANGUP}, console));
+  assertThrows(() => validateVerb('meta_s2s', {...client, mcpServers: [{url: 'https://mcp.example.com'}]}, console));
+  assertThrows(() => validateVerb('meta_s2s', {llmOptions: {session_update: {delegation: {type: 'responses'}}}}, console));
+  assertThrows(() => validateVerb('meta_s2s', {llmOptions: {session_update: 'x'}}, console));
+  assertThrows(() => validateVerb('meta_s2s', {llmOptions: {response_create: {voice: 'rain'}}}, console));
+  assertThrows(() => validateVerb('meta_s2s', {auth: {apiKey: ''}}, console));
+});
+
+test('an app using meta_s2s validates (exactly one oneOf match)', () => {
+  const result = validateApp([{verb: 'answer'}, {verb: 'meta_s2s', ...META_S2S_OK}], console);
+  assert.strictEqual(result.valid, true, JSON.stringify(result.errors));
+});
+
 /* ---- agent turnDetection ---- */
 console.log('\nagent turnDetection');
 
